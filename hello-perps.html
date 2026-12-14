@@ -1,29 +1,117 @@
+<!DOCTYPE html>
 <html>
 <head>
+  <title>Hello Perps Holiday Greeting</title>
+ 
   <style>
-    /* TODO: Make the background maroon, remove the default margin,
-       and center everything on the screen using display: grid */
-    body { background-color: maroon; margin: 0; height: 100vh; display: grid; place-items: center;}
-
-    /* TODO: Make the first line yellow and large (for example 6rem) */
-    h1 { color: yellow; font-size: 8rem; margin: 0}
-
-    /* TODO: Make the second line white or gold and smaller (for example 2rem) */
-    h2 { color: white; font-size: 2rem; display: grid; place-items: center; margin: 0} 
+    /* Make the background maroon, remove default margin, and center everything horizontally and vertically */
+    body {
+      background-color: maroon;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+ 
+    /* Make the first line large and yellow */
+    h1 {
+      color: yellow;
+      font-size: 6rem;
+      text-align: center;
+      margin: 0;
+    }
+ 
+    /* Make the second line white and smaller */
+    h2 {
+      color: white;
+      font-size: 2rem;
+      text-align: center;
+      margin: 0;  
+    }
+ 
+    /* Add space above the button and make it look festive */
+    button {
+      margin: 20px auto 0;
+      display: block;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: gold;
+      color: maroon;
+      border: none;
+    cursor: pointer;
+}
   </style>
 </head>
+ 
 <body>
   <div>
-    <!-- These stay empty. JavaScript will fill them in -->
-    <h1 id="line1">"HELLO PERPS"</h1>
-    <h2 id="line2">"Merry Christmas and Happy New Year"</h2>
+    <!-- These elements stay empty. JavaScript will insert the text -->
+    <h1 id="line1"></h1>
+    <h2 id="line2"></h2>
+ 
+    <!-- Create a button that changes the color of the second line -->
+    <button onclick="changeColor()">Change Color</button>
   </div>
-
+ 
   <script>
-    // TODO: Put "Hello Perps" inside the element with id "line1"
-  document.getElementById("line1").textContent = "Hello Perps!";
-    // TODO: Put "Merry Christmas and Happy New Year" inside the element with id "line2"
-  document.getElementById("line2").textContent = "Merry Christmas and Happy New Year";
-  </script>
+    // Insert "Hello Perps" into the element with the id "line1"
+    document.getElementById("line1").textContent = "Hello Perps";
+ 
+    // Get the current year and add 1 to display the upcoming year
+    let nextYear = new Date().getFullYear() + 1;
+ 
+    // Insert the holiday greeting and the dynamic year into the element with the id "line2"
+    document.getElementById("line2").textContent = "Merry Christmas and Happy New Year " + nextYear;
+ 
+    // Create a variable to store the current color of the second line
+    let currentColor = "white";
+ 
+    // Create a function that switches the second line between white and gold
+    function changeColor() {
+      // Check if the current color is white
+      if (currentColor === "white") {
+        // Change the color to gold
+        currentColor = "gold";
+      } else {
+        // Change the color back to white
+        currentColor = "white";
+      }
+ 
+      // Apply the selected color to the second line
+      document.getElementById("line2").style.color = currentColor;
+    }
+  // Insert "Hello Perps" into the element with the id "line1"
+  document.getElementById("line1").textContent = "Hello Perps";
+
+  // Set the initial year to 2026
+  let currentYear = 2026;
+
+  // Display the initial holiday greeting
+  document.getElementById("line2").textContent = "Merry Christmas and Happy New Year " + currentYear;
+
+  // Create a function that changes the color and year when the button is clicked
+  function changeColor() {
+    // Check if the current color is white
+    if (currentColor === "white") {
+      // Change the color to gold
+      currentColor = "gold";
+
+      // Change the year to 2027
+      currentYear = 2027;
+    } else {
+      // Change the color back to white
+      currentColor = "white";
+
+      // Change the year back to 2026
+      currentYear = 2026;
+    }
+
+    // Apply the selected color to the second line
+    document.getElementById("line2").style.color = currentColor;
+
+    // Update the greeting with the selected year
+    document.getElementById("line2").textContent = "Merry Christmas and Happy New Year " + currentYear;
+  }
+</script>
 </body>
 </html>
