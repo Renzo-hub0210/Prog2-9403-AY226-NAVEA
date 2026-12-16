@@ -13,7 +13,7 @@
       min-height: 100vh;
     }
  
-    /* Make the first line large and yellow */
+    /* This header 1 is yellow and it's large */
     h1 {
       color: yellow;
       font-size: 6rem;
@@ -21,7 +21,7 @@
       margin: 0;
     }
  
-    /* Make the second line white and smaller */
+    /* This header 2 is white and smaller */
     h2 {
       color: white;
       font-size: 2rem;
@@ -29,7 +29,7 @@
       margin: 0;  
     }
  
-    /* Add space above the button and make it look festive */
+    /* This button is gold with a maroon border and changes the color of the second line when clicked */
     button {
       margin: 20px auto 0;
       display: block;
@@ -54,13 +54,13 @@
   </div>
  
   <script>
-    // Insert "Hello Perps" into the element with the id "line1"
+    // This is the first line of the greeting. It will always say "Hello Perps"
     document.getElementById("line1").textContent = "Hello Perps";
  
     // Get the current year and add 1 to display the upcoming year
     let nextYear = new Date().getFullYear() + 1;
  
-    // Insert the holiday greeting and the dynamic year into the element with the id "line2"
+    // The second line of the greeting will say "Merry Christmas and Happy New Year" followed by the upcoming year
     document.getElementById("line2").textContent = "Merry Christmas and Happy New Year " + nextYear;
  
     // Create a variable to store the current color of the second line
@@ -80,7 +80,7 @@
       // Apply the selected color to the second line
       document.getElementById("line2").style.color = currentColor;
     }
-  // Insert "Hello Perps" into the element with the id "line1"
+  // This is the first line of the greeting. It will always say "Hello Perps"
   document.getElementById("line1").textContent = "Hello Perps";
 
   // Set the initial year to 2026
